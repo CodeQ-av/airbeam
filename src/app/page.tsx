@@ -1,103 +1,130 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Send, Download, Zap, Shield, Smartphone, Monitor } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
+      {/* Header */}
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-2xl mb-6">
+            <Zap className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-5xl font-bold text-white mb-4">
+            AirBeam
+          </h1>
+          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+            Open a link. Scan a code. Sent.
+          </p>
+          <p className="text-slate-400 mt-2">
+            Premium, privacy-first, browser-to-browser sharing
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Main Actions */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+          <Link href="/send">
+            <Card className="group hover:scale-105 transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-indigo-500/20 to-blue-500/20 backdrop-blur-sm hover:from-indigo-500/30 hover:to-blue-500/30">
+              <CardHeader className="text-center">
+                <div className="mx-auto w-16 h-16 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Send className="w-8 h-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl text-white">Send Files</CardTitle>
+                <CardDescription className="text-slate-300">
+                  Share files, text, and clipboard instantly
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <p className="text-slate-400 mb-4">
+                  Drag & drop files or paste text to create a sharing room
+                </p>
+                <Button size="lg" className="w-full bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600">
+                  Start Sharing
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/receive">
+            <Card className="group hover:scale-105 transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 backdrop-blur-sm hover:from-emerald-500/30 hover:to-teal-500/30">
+              <CardHeader className="text-center">
+                <div className="mx-auto w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Download className="w-8 h-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl text-white">Receive Files</CardTitle>
+                <CardDescription className="text-slate-300">
+                  Join a sharing room to download files
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <p className="text-slate-400 mb-4">
+                  Enter a 6-digit code or scan QR to connect
+                </p>
+                <Button size="lg" className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600">
+                  Join Room
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
+        {/* Demo Link */}
+        <div className="text-center mb-8">
+          <Link href="/demo">
+            <Button variant="outline" size="lg" className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white">
+              <Zap className="w-4 h-4 mr-2" />
+              View Demo & Status
+            </Button>
+          </Link>
+        </div>
+
+        {/* Features */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <Card className="border-0 bg-slate-800/50 backdrop-blur-sm">
+            <CardHeader className="text-center">
+              <div className="mx-auto w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center mb-3">
+                <Shield className="w-6 h-6 text-white" />
+              </div>
+              <CardTitle className="text-white">Privacy First</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-slate-400">
+                No files stored on servers. Direct P2P transfer with end-to-end encryption.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 bg-slate-800/50 backdrop-blur-sm">
+            <CardHeader className="text-center">
+              <div className="mx-auto w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-3">
+                <Zap className="w-6 h-6 text-white" />
+              </div>
+              <CardTitle className="text-white">Lightning Fast</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-slate-400">
+                WebRTC P2P connection with optional TURN relay for maximum compatibility.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 bg-slate-800/50 backdrop-blur-sm">
+            <CardHeader className="text-center">
+              <div className="mx-auto w-12 h-12 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center mb-3">
+                <Smartphone className="w-6 h-6 text-white" />
+              </div>
+              <CardTitle className="text-white">Cross-Platform</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-slate-400">
+                Works on desktop and mobile browsers. No app installation required.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

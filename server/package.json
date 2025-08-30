@@ -1,0 +1,19 @@
+{
+  "name": "airbeam-signaling",
+  "version": "1.0.0",
+  "description": "WebSocket signaling server for AirBeam P2P file sharing",
+  "main": "signaling.js",
+  "scripts": {
+    "start": "node signaling.js",
+    "dev": "nodemon signaling.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["webrtc", "p2p", "file-sharing", "signaling"],
+  "author": "AirBeam Team",
+  "license": "MIT"
+}
